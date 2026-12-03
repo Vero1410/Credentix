@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #392B59;
+  background: #DDE3F1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(197, 150, 229, 0.32), transparent 24rem),
+    radial-gradient(circle at 18% 88%, rgba(99, 244, 253, 0.20), transparent 22rem),
+    #DDE3F1;
+}
+
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, .brand-font { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 18px 45px rgba(90, 57, 224, 0.10);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.sidebar-gradient {
+  background: linear-gradient(180deg, #63F4FD 0%, #C596E5 45%, #6E3FE6 75%, #B91CE6 100%);
+}
+
+.primary-gradient {
+  background: linear-gradient(135deg, #5A39E0 0%, #B91CE6 100%);
+}

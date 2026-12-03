@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum VerificationResult {
+  VALID
+  INVALID
+  REVOKED
+}
+
+model RevokedToken {
+  jti       String   @id
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([expiresAt])
+}
+
+model Organization {
+  id           String        @id @default(uuid()) @db.Uuid
+  name         String
+  slug         String        @unique @db.VarChar(80)
+  adminName    String        @db.VarChar(100)
+  email        String        @unique @db.VarChar(255)
+  passwordHash String
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @db.Timestamptz(3)
+  certificates Certificate[]
+  revocationLogs RevocationLog[]
+}
+
+model Certificate {
+  id               String            @id @default(uuid()) @db.Uuid
+  certificateId    String            @unique
+  organizationId   String            @db.Uuid
+  recipientName    String
+  recipientEmail   String            @db.VarChar(255)
+  courseName       String
+  issuerName       String
+  description      String?
+  issuedAt         DateTime          @db.Timestamptz(3)
+  sha256Hash       String            @db.Char(64)
+  revokedAt        DateTime?         @db.Timestamptz(3)
+  createdAt        DateTime          @default(now()) @db.Timestamptz(3)
+  organization     Organization      @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  verificationLogs VerificationLog[]
+  revocationLogs   RevocationLog[]
+
+  @@unique([organizationId, sha256Hash])
+  @@index([organizationId, recipientName])
+  @@index([organizationId, issuedAt])
+}
+
+model VerificationLog {
+  id                    String             @id @default(uuid()) @db.Uuid
+  searchedCertificateId String
+  certificateRecordId   String?            @db.Uuid
+  result                VerificationResult
+  verifiedAt            DateTime           @default(now()) @db.Timestamptz(3)
+  certificate           Certificate?       @relation(fields: [certificateRecordId], references: [id], onDelete: SetNull)
+
+  @@index([searchedCertificateId, verifiedAt])
+  @@index([certificateRecordId, verifiedAt])
+}
+
+model RevocationLog {
+  id                  String      @id @default(uuid()) @db.Uuid
+  certificateRecordId String      @db.Uuid
+  organizationId      String      @db.Uuid
+  reason              String?
+  revokedAt           DateTime    @default(now()) @db.Timestamptz(3)
+  certificate         Certificate @relation(fields: [certificateRecordId], references: [id], onDelete: Restrict)
+  organization        Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@index([certificateRecordId, revokedAt])
+  @@index([organizationId, revokedAt])
+}
