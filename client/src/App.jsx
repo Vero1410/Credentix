@@ -9,6 +9,7 @@ import CreateCertificate from './pages/CreateCertificate'
 import CertificateDetails from './pages/CertificateDetails'
 import VerificationHistory from './pages/VerificationHistory'
 import Verification from './pages/Verification'
+import DocumentVerification from './pages/DocumentVerification'
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="/certificates/create" element={<CreateCertificate />} />
         <Route path="/certificates/:id" element={<CertificateDetails />} />
         <Route path="/verification-history" element={<VerificationHistory />} />
+        <Route path="/document-verification" element={<DocumentVerification />} />
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>

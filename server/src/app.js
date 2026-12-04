@@ -5,6 +5,7 @@ import healthRoutes from './routes/health.routes.js'
 import authRoutes from './routes/auth.routes.js'
 import certificateRoutes from './routes/certificate.routes.js'
 import verificationRoutes from './routes/verification.routes.js'
+import documentRoutes from './routes/document.routes.js'
 
 const app = express()
 
@@ -20,6 +21,7 @@ app.use('/api/health', healthRoutes)
 app.use('/api/auth', authRoutes)
 app.use('/api/certificates', certificateRoutes)
 app.use('/api/verify', verificationRoutes)
+app.use('/api/documents', documentRoutes)
 
 app.use('/api', (_request, response) => {
   response.status(404).json({ error: 'API route not found' })

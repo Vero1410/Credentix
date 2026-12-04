@@ -1,4 +1,4 @@
-import { LayoutDashboard, Award, PlusCircle, BadgeCheck, LogOut, X } from 'lucide-react'
+import { LayoutDashboard, Award, PlusCircle, BadgeCheck, FileCheck2, LogOut, X } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import useAuth from '../hooks/useAuth'
 
@@ -7,6 +7,7 @@ const navigation = [
   { label: 'Certificates', icon: Award, to: '/certificates' },
   { label: 'Create Certificate', icon: PlusCircle, to: '/certificates/create' },
   { label: 'Verification History', icon: BadgeCheck, to: '/verification-history' },
+  { label: 'Document Verification', icon: FileCheck2, to: '/document-verification' },
 ]
 
 export default function Sidebar({ open, onClose }) {

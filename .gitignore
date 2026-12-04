@@ -5,3 +5,5 @@ coverage/
 .env.*
 !.env.example
 npm-debug.log*
+# Private uploaded documents
+server/var/document-uploads/

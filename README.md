@@ -40,6 +40,6 @@ npm run dev
 
 The API health endpoint is `http://localhost:3000/api/health`. Set `CLIENT_ORIGIN` in `server/.env` if the frontend is served from a different origin.
 
-The Prisma schema contains `Organization`, `Certificate`, `VerificationLog`, and `RevocationLog`. Each certificate has a required organization owner and a globally unique certificate ID. The initial SQL migration is generated in `server/prisma/migrations/`; it is not applied until `npm run db:migrate` succeeds against your configured database. Application-level access must still scope certificate operations to the authenticated organization when authorization is implemented.
+The Prisma schema contains organization-scoped certificates, verification and revocation logs, and uploaded-document metadata. Apply schema changes with the additive migrations in `server/prisma/migrations/`; `npm run db:migrate` applies them to your configured database.
 
-The API currently includes only a health route. Authentication and certificate workflows are intentionally left for subsequent implementation.
+The authenticated document upload endpoint is `POST /api/documents` and accepts a multipart `document` field containing a PDF, PNG, or JPEG up to 10 MB. Files are signature-checked, stored under `server/var/document-uploads/` outside publicly served assets, and associated with the authenticated organization. The response indicates that the document is awaiting analysis; OCR and authenticity checks are not part of this phase.
